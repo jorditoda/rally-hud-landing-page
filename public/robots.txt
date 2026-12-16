@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 
 Disallow: /app
+Disallow: /web/
 
 Sitemap: https://rallyhud.yapplic.com/sitemap-index.xml
