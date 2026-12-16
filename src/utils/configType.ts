@@ -36,7 +36,7 @@ export type UiStrings = {
     };
     appRedirect: string;
     breadcrumbHome: string;
-    /** Pages for the links the app shares: /s/{code}, /r/{segmentId}, /seg/{segmentId} and /rally/{code}. */
+    /** Pages for the links the app shares: /s/{code}, /r/{segmentId}, /seg/{segmentId}, /rally/{code} and /team/{code}. */
     links: {
         inviteTitle: string;
         inviteIntro: string;
@@ -54,11 +54,15 @@ export type UiStrings = {
         rallyInviteTitle: string;
         rallyInviteIntro: string;
         rallyInviteSteps: string[];
+        teamInviteTitle: string;
+        teamInviteIntro: string;
+        teamInviteSteps: string[];
         getApp: string;
         pageTitleInvite: string;
         pageTitleRanking: string;
         pageTitleSegment: string;
         pageTitleRallyInvite: string;
+        pageTitleTeamInvite: string;
     };
 };
 
