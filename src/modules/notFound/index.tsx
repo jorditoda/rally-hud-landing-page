@@ -13,7 +13,7 @@ import LinkLanding, {parseSharedLink, SHARED_LINK_RE, type SharedLink} from "@mo
  * because Astro only mounts component islands, not providers.
  *
  * It also serves the links the app shares (/s/{code}, /r/{segmentId},
- * /seg/{segmentId}, /rally/{code}): GitHub
+ * /seg/{segmentId}, /rally/{code}, /team/{code}): GitHub
  * Pages has no rewrites, so every unknown path lands here. An inline script in
  * pages/404.astro marks those paths with `html.shared-link` so the "not found"
  * text never flashes before React takes over.
@@ -46,6 +46,8 @@ function NotFound({ config: en, configEs }: Props) {
           ? cfg.ui.links.pageTitleInvite
           : shared.kind === "rallyInvite"
             ? cfg.ui.links.pageTitleRallyInvite
+            : shared.kind === "teamInvite"
+            ? cfg.ui.links.pageTitleTeamInvite
             : shared.kind === "segment"
             ? cfg.ui.links.pageTitleSegment
             : cfg.ui.links.pageTitleRanking;

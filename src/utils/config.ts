@@ -77,11 +77,20 @@ const templateConfig: TemplateConfig = {
         "Go to Segments › Rallies › I have a code.",
         "Enter the code above, then activate the rally in the HUD before you start.",
       ],
+      teamInviteTitle: "You're invited to a team",
+      teamInviteIntro:
+        "Someone invited you to their Rally Hud team: share best times and go out together as driver and co-driver. Joining is free; you don't need Pro.",
+      teamInviteSteps: [
+        "Install Rally Hud and sign in.",
+        "Go to Segments › Teams › I have a code.",
+        "Enter the code above to join the team.",
+      ],
       getApp: "Get Rally Hud",
       pageTitleInvite: "Join a private segment — Rally Hud",
       pageTitleRanking: "Shared ranking — Rally Hud",
       pageTitleSegment: "Shared segment — Rally Hud",
       pageTitleRallyInvite: "Join a rally — Rally Hud",
+      pageTitleTeamInvite: "Join a team — Rally Hud",
     },
   },
   seo: {

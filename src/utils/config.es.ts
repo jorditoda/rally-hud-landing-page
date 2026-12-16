@@ -100,11 +100,20 @@ const esConfig: TemplateConfig = {
         "Ve a Segmentos › Rallies › Tengo un código.",
         "Escribe el código de arriba y activa el rally en la HUD antes de salir.",
       ],
+      teamInviteTitle: "Te han invitado a un equipo",
+      teamInviteIntro:
+        "Alguien te ha invitado a su equipo de Rally Hud: compartid los mejores tiempos y salid juntos como piloto y copiloto. Unirse es gratis; no necesitas ser Pro.",
+      teamInviteSteps: [
+        "Instala Rally Hud e inicia sesión.",
+        "Ve a Segmentos › Equipos › Tengo un código.",
+        "Escribe el código de arriba para unirte al equipo.",
+      ],
       getApp: "Descarga Rally Hud",
       pageTitleInvite: "Unirse a un tramo privado — Rally Hud",
       pageTitleRanking: "Ranking compartido — Rally Hud",
       pageTitleSegment: "Tramo compartido — Rally Hud",
       pageTitleRallyInvite: "Unirse a un rally — Rally Hud",
+      pageTitleTeamInvite: "Unirse a un equipo — Rally Hud",
     },
   },
   footer: {

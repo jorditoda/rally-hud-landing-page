@@ -8,6 +8,7 @@ import {ConfigContext} from "../../utils/configContext";
  *   · /r/{segmentId}  → shared ranking position
  *   · /seg/{segmentId} → shared public segment
  *   · /rally/{code}   → invite to a rally (rally mode)
+ *   · /team/{code}    → invite to a team
  *
  * GitHub Pages has no rewrites, so these paths are served by 404.html, which
  * detects them and renders this component instead of the "not found" page.
@@ -15,19 +16,20 @@ import {ConfigContext} from "../../utils/configContext";
  * (universal links / app links, see public/.well-known).
  */
 
-/** Same alphabet and length as functions/src/lib/segmentSharing.ts (rally invites reuse it). */
+/** Same alphabet and length as functions/src/lib/segmentSharing.ts (rally and team invites reuse it). */
 const CODE_RE = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{8}$/;
 
 export type SharedLink =
   | { kind: "invite"; code: string }
   | { kind: "ranking"; segmentId: string }
   | { kind: "segment"; segmentId: string }
-  | { kind: "rallyInvite"; code: string };
+  | { kind: "rallyInvite"; code: string }
+  | { kind: "teamInvite"; code: string };
 
 /** Paths the app shares; keep in sync with pages/404.astro and notFound. */
-export const SHARED_LINK_RE = /^\/(?:es\/)?(s|r|seg|rally)\/([^/?#]+)\/?$/;
+export const SHARED_LINK_RE = /^\/(?:es\/)?(s|r|seg|rally|team)\/([^/?#]+)\/?$/;
 
-/** Reads /s/{code}, /r/{id}, /seg/{id} or /rally/{code} (optionally under /es/). Null otherwise. */
+/** Reads /s/{code}, /r/{id}, /seg/{id}, /rally/{code} or /team/{code} (optionally under /es/). Null otherwise. */
 export function parseSharedLink(pathname: string): SharedLink | null {
   const m = pathname.match(SHARED_LINK_RE);
   if (!m) return null;
@@ -40,6 +42,7 @@ export function parseSharedLink(pathname: string): SharedLink | null {
   if (!value) return null;
   if (m[1] === "s") return { kind: "invite", code: value.toUpperCase() };
   if (m[1] === "rally") return { kind: "rallyInvite", code: value.toUpperCase() };
+  if (m[1] === "team") return { kind: "teamInvite", code: value.toUpperCase() };
   if (m[1] === "seg") return { kind: "segment", segmentId: value };
   return { kind: "ranking", segmentId: value };
 }
@@ -92,7 +95,12 @@ function LinkLanding({ link }: { link: SharedLink }) {
     );
   }
 
-  const rally = link.kind === "rallyInvite";
+  const texts =
+    link.kind === "rallyInvite"
+      ? { title: t.rallyInviteTitle, intro: t.rallyInviteIntro, steps: t.rallyInviteSteps }
+      : link.kind === "teamInvite"
+        ? { title: t.teamInviteTitle, intro: t.teamInviteIntro, steps: t.teamInviteSteps }
+        : { title: t.inviteTitle, intro: t.inviteIntro, steps: t.inviteSteps };
   const code = link.code;
   const valid = CODE_RE.test(code);
 
@@ -110,9 +118,9 @@ function LinkLanding({ link }: { link: SharedLink }) {
     <section className="section-y max-w-screen-sm mx-auto px-4 w-full">
       <img src="/logo.svg" alt="" aria-hidden="true" className="h-14 w-14 mb-6" />
       <h1 className="mt-0 mb-3 font-condensed font-bold text-4xl md:text-5xl">
-        {rally ? t.rallyInviteTitle : t.inviteTitle}
+        {texts.title}
       </h1>
-      <p className="opacity-70 mb-6">{rally ? t.rallyInviteIntro : t.inviteIntro}</p>
+      <p className="opacity-70 mb-6">{texts.intro}</p>
 
       {valid ? (
         <div className="surface-card bg-base-200 p-6 mb-8 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
@@ -130,7 +138,7 @@ function LinkLanding({ link }: { link: SharedLink }) {
         <p className="surface-card bg-base-200 p-6 mb-8">{t.inviteInvalid}</p>
       )}
 
-      <Steps steps={rally ? t.rallyInviteSteps : t.inviteSteps} />
+      <Steps steps={texts.steps} />
       <StoreBadges />
     </section>
   );
