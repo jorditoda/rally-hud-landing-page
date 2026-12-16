@@ -5,6 +5,11 @@ on:
     branches: [master]
   pull_request:
     branches: [master]
+  # The rally_hud repo pushes a new web app build to the `web-build` branch
+  # (its «Deploy web» workflow) and asks for a redeploy.
+  repository_dispatch:
+    types: [web-build-updated]
+  workflow_dispatch:
 
 concurrency:
   group: github-pages
@@ -42,7 +47,7 @@ jobs:
   deploy:
     name: Deploy
     needs: verify
-    if: github.event_name == 'push'
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -65,6 +70,22 @@ jobs:
 
       - name: Build
         run: pnpm run build
+
+      # Flutter web app (no HUD) at /web/. `/app` is already the store
+      # redirect page, so the app lives under /web/. The files come from the
+      # `web-build` branch; without it the landing deploys as before.
+      - name: Add the web app (/web)
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin web-build >/dev/null; then
+            git fetch --depth 1 origin web-build
+            rm -rf dist/web
+            mkdir -p dist/web
+            git archive FETCH_HEAD | tar -x -C dist/web
+            echo "Web app added to dist/web"
+          else
+            echo "No web-build branch: deploying the landing only"
+          fi
 
       - name: Setup Pages
         uses: actions/configure-pages@v6
