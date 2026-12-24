@@ -105,6 +105,19 @@ function Footer() {
           </div>
 
           <ul className="flex flex-wrap justify-center gap-x-4 gap-y-2 mt-6 md:mt-0 list-none p-0 m-0">
+            <li className="m-0" key="yapplic">
+              <motion.a
+                variants={{
+                  hidden: { opacity: 0, scale: 0.94 },
+                  visible: { opacity: 1, scale: 1 },
+                }}
+                transition={{ delay: 0.12 }}
+                className="font-semibold opacity-70 hover:opacity-100 hover:text-primary transition-colors lg:whitespace-nowrap"
+                href={`https://yapplic.com${basePath}/`}
+              >
+                {ui.moreApps}
+              </motion.a>
+            </li>
             {legalLinks.termsAndConditions && (
               <li className="m-0" key="terms">
                 <motion.a

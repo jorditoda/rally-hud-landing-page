@@ -20,6 +20,7 @@ const templateConfig: TemplateConfig = {
     privacy: "Privacy policy",
     cookies: "Cookies policy",
     rightsReserved: "All rights reserved",
+    moreApps: "More apps by Yapplic",
     notIncluded: "Not included:",
     testimonials: {
       prev: "Previous testimonial",

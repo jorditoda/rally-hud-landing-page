@@ -42,6 +42,7 @@ const esConfig: TemplateConfig = {
     privacy: "Política de privacidad",
     cookies: "Política de cookies",
     rightsReserved: "Todos los derechos reservados",
+    moreApps: "Más apps de Yapplic",
     notIncluded: "No incluido:",
     testimonials: {
       prev: "Opinión anterior",

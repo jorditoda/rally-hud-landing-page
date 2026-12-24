@@ -17,6 +17,7 @@ export type UiStrings = {
     privacy: string;
     cookies: string;
     rightsReserved: string;
+    moreApps: string;
     notIncluded: string;
     testimonials: {
         prev: string;
